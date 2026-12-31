@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ChevronRight, Crown, Lock, Dumbbell, Flame, History, MessageCircle, Timer, Trophy, X, Zap, UserRound, Cloud } from "lucide-react";
+import { ChevronRight, Crown, Lock, Dumbbell, Flame, History, MessageCircle, Timer, Trophy, X, Zap, UserRound, Cloud, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HISTORY_EVENT, loadHistory, type Workout } from "@/lib/history";
 import { useAccount } from "@/components/AccountProvider";
@@ -56,6 +56,9 @@ function Home() {
               <Button variant="ghost" size="icon" aria-label="Workout history" asChild>
                 <Link to="/history"><History /></Link>
               </Button>
+              <Button variant="ghost" size="icon" aria-label="Weekly workout plan" asChild>
+                <Link to="/weekly-plan"><CalendarDays /></Link>
+              </Button>
               <Button variant="ghost" size="icon" aria-label="Open AI coach chat" asChild>
                 <Link to="/chat"><MessageCircle /></Link>
               </Button>
@@ -80,6 +83,11 @@ function Home() {
       </section>
 
       <div className="mx-auto flex max-w-md flex-col gap-6 px-5 pb-10">
+        <Link to="/weekly-plan" className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-sm border-2 border-primary/70 bg-card p-4 transition-transform active:translate-y-px">
+          <span className="flex size-11 items-center justify-center rounded-sm bg-primary text-primary-foreground"><CalendarDays className="size-5" /></span>
+          <span className="min-w-0"><span className="block font-impact text-xl uppercase">Weekly Plan</span><span className="block truncate text-xs text-muted-foreground">Schedule the work. Show up.</span></span>
+          <ChevronRight className="size-5 text-primary" />
+        </Link>
         <DailyGoalCard history={history} />
 
         {/* Rank */}

@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { HISTORY_EVENT, pendingWorkouts, setHistoryOwner } from "@/lib/history";
+import { setWeeklyPlanOwner } from "@/lib/weekly-plan";
 import { syncWorkouts } from "@/lib/workout-sync";
 
 type AccountState = { user: User | null; ready: boolean; sync: "idle" | "syncing" | "synced" | "error"; retry: () => void };
@@ -25,13 +26,14 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       const { data } = await supabase.auth.getUser();
       if (!active || current !== revision) return;
       setHistoryOwner(data.user?.id ?? null);
+      setWeeklyPlanOwner(data.user?.id ?? null);
       setUser(data.user); setReady(true);
     }
     void refresh();
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       if (!["SIGNED_IN", "SIGNED_OUT", "USER_UPDATED"].includes(event)) return;
       if (event === "SIGNED_OUT") {
-        revision++; setHistoryOwner(null); setUser(null); setReady(true);
+        revision++; setHistoryOwner(null); setWeeklyPlanOwner(null); setUser(null); setReady(true);
       } else { setTimeout(() => { if (active) void refresh(); }, 0); }
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();

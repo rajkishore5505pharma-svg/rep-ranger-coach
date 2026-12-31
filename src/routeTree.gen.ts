@@ -13,10 +13,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as HistoryRouteImport } from './routes/history'
+import { Route as PlanBuilderRouteImport } from './routes/plan-builder'
 import { Route as PlankRouteImport } from './routes/plank'
 import { Route as PushupsRouteImport } from './routes/pushups'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SquatsRouteImport } from './routes/squats'
+import { Route as WeeklyPlanRouteImport } from './routes/weekly-plan'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
 const IndexRoute = IndexRouteImport.update({
@@ -39,6 +41,11 @@ const HistoryRoute = HistoryRouteImport.update({
   path: '/history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlanBuilderRoute = PlanBuilderRouteImport.update({
+  id: '/plan-builder',
+  path: '/plan-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlankRoute = PlankRouteImport.update({
   id: '/plank',
   path: '/plank',
@@ -59,6 +66,11 @@ const SquatsRoute = SquatsRouteImport.update({
   path: '/squats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WeeklyPlanRoute = WeeklyPlanRouteImport.update({
+  id: '/weekly-plan',
+  path: '/weekly-plan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -70,10 +82,12 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
+  '/plan-builder': typeof PlanBuilderRoute
   '/plank': typeof PlankRoute
   '/pushups': typeof PushupsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/squats': typeof SquatsRoute
+  '/weekly-plan': typeof WeeklyPlanRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesByTo {
@@ -81,10 +95,12 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
+  '/plan-builder': typeof PlanBuilderRoute
   '/plank': typeof PlankRoute
   '/pushups': typeof PushupsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/squats': typeof SquatsRoute
+  '/weekly-plan': typeof WeeklyPlanRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesById {
@@ -93,10 +109,12 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/chat': typeof ChatRoute
   '/history': typeof HistoryRoute
+  '/plan-builder': typeof PlanBuilderRoute
   '/plank': typeof PlankRoute
   '/pushups': typeof PushupsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/squats': typeof SquatsRoute
+  '/weekly-plan': typeof WeeklyPlanRoute
   '/api/chat': typeof ApiChatRoute
 }
 export interface FileRouteTypes {
@@ -106,10 +124,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/chat'
     | '/history'
+    | '/plan-builder'
     | '/plank'
     | '/pushups'
     | '/reset-password'
     | '/squats'
+    | '/weekly-plan'
     | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -117,10 +137,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/chat'
     | '/history'
+    | '/plan-builder'
     | '/plank'
     | '/pushups'
     | '/reset-password'
     | '/squats'
+    | '/weekly-plan'
     | '/api/chat'
   id:
     | '__root__'
@@ -128,10 +150,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/chat'
     | '/history'
+    | '/plan-builder'
     | '/plank'
     | '/pushups'
     | '/reset-password'
     | '/squats'
+    | '/weekly-plan'
     | '/api/chat'
   fileRoutesById: FileRoutesById
 }
@@ -140,10 +164,12 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ChatRoute: typeof ChatRoute
   HistoryRoute: typeof HistoryRoute
+  PlanBuilderRoute: typeof PlanBuilderRoute
   PlankRoute: typeof PlankRoute
   PushupsRoute: typeof PushupsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SquatsRoute: typeof SquatsRoute
+  WeeklyPlanRoute: typeof WeeklyPlanRoute
   ApiChatRoute: typeof ApiChatRoute
 }
 
@@ -177,6 +203,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plan-builder': {
+      id: '/plan-builder'
+      path: '/plan-builder'
+      fullPath: '/plan-builder'
+      preLoaderRoute: typeof PlanBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/plank': {
       id: '/plank'
       path: '/plank'
@@ -205,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SquatsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/weekly-plan': {
+      id: '/weekly-plan'
+      path: '/weekly-plan'
+      fullPath: '/weekly-plan'
+      preLoaderRoute: typeof WeeklyPlanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -220,10 +260,12 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ChatRoute: ChatRoute,
   HistoryRoute: HistoryRoute,
+  PlanBuilderRoute: PlanBuilderRoute,
   PlankRoute: PlankRoute,
   PushupsRoute: PushupsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SquatsRoute: SquatsRoute,
+  WeeklyPlanRoute: WeeklyPlanRoute,
   ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
